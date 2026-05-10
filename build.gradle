@@ -1,0 +1,50 @@
+plugins {
+    id 'java'
+    id 'io.papermc.paperweight.userdev' version '1.5.11'
+}
+
+group = 'mc.see1.mc'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+    maven {
+        url = "https://repo.papermc.io/repository/maven-public/"
+    }
+}
+
+dependencies {
+    // Paper API + NMS
+    paperweight.paperDevBundle("1.20.1-R0.1-SNAPSHOT")
+
+    // Локальные библиотеки
+    compileOnly fileTree(dir: "libs", include: ['*.jar'])
+    compileOnly "org.spigotmc:spigot-api:1.20.1-R0.1-SNAPSHOT"
+}
+
+def targetJavaVersion = 17
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(targetJavaVersion)
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+processResources {
+    def props = [version: version]
+    inputs.properties props
+    filteringCharset 'UTF-8'
+
+    filesMatching('plugin.yml') {
+        expand props
+    }
+}
+
+/*
+ Делает сборку плагина сразу с remap (нужно для NMS)
+*/
+tasks.assemble {
+    dependsOn tasks.reobfJar
+}

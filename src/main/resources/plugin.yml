@@ -1,0 +1,11 @@
+name: MDPrefixs
+version: ${version}
+main: plugin.ultraprefix.main.Main
+author: see1
+api-version: '1.20'
+softdepend:
+  - PlaceholderAPI
+commands:
+  mdprefix:
+  mdprefixs:
+  mdprefixah:
